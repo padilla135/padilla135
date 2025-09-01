@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Carrera: Medio Maratón GDL Sub 1:30</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!--
+    Palette Name: Energetic & Playful
+    #FF4E50 (Red), #FC913A (Orange), #F9D423 (Yellow)
+    NO SVG graphics were used.
+    NO Mermaid JS was used.
+    Plan Narrative & Structure:
+    The infographic presents a comprehensive race plan for the Guadalajara Half Marathon with a sub-1:30 goal.
+    1.  Header: Grabs attention with the main goal (Sub 1:30), target pace, and total time.
+    2.  Course Overview: Visualizes the challenging elevation profile with an Area Chart to show the climbs and descents.
+    3.  Pacing Strategy: The core of the plan, breaking the race into 7 manageable segments. This is visualized with a custom flowchart made from HTML/CSS. Each segment now includes a Text-to-Speech button.
+    4.  Pace Analysis: A Bar Chart visually compares the target pace for each segment.
+    5.  Split Times: A clear HTML table provides concrete time goals for key distances.
+    6.  Gemini-Powered Sections: Three interactive features are now available:
+        a. Personalized Mantra Generator: Users can get a motivational mantra for race day.
+        b. Mental Strength Coach: Generates a mental strategy for tackling the race's challenges.
+        c. Nutrition Plan Generator: A new feature to create a pre-race meal plan.
+        d. Audio Strategy (TTS): A new feature to listen to the pacing strategy for each segment.
+    7.  Key Success Factors: Cards with essential advice on nutrition and hydration.
+
+    Visualization Choices:
+    -   Elevation Profile -> Goal: Change -> Chosen Visualization: Area Chart (Chart.js). Justification: Perfect for showing continuous changes in altitude over distance. NO SVG.
+    -   Pacing Strategy Flow -> Goal: Organize -> Chosen Visualization: HTML/CSS Flowchart. Justification: Ideal for showing a process. Styled HTML provides a clean, responsive way to present this information. NO SVG.
+    -   Pace Comparison -> Goal: Compare -> Chosen Visualization: Bar Chart (Chart.js). Justification: Best tool for comparing distinct values across different categories (race segments). NO SVG.
+    -   Split Times -> Goal: Organize -> Chosen Visualization: HTML Table. Justification: The clearest way to present precise numerical data.
+    -   Key Factors -> Goal: Inform -> Chosen Visualization: Styled HTML Cards with Unicode Icons. Justification: Effectively segment distinct pieces of information. Unicode characters are used for icons to avoid SVG.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-box {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .kpi-title {
+            font-size: 1rem;
+            color: #4A5568;
+            font-weight: 700;
+        }
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #FF4E50;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+        }
+        .gemini-button {
+            background: linear-gradient(45deg, #FF4E50, #FC913A);
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px 0 rgba(255, 78, 80, 0.4);
+        }
+        .gemini-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(255, 78, 80, 0.5);
+        }
+        .gemini-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #FFFBEB;
+            border-left: 4px solid #F9D423;
+            color: #92400E;
+            min-height: 50px;
+            border-radius: 0.25rem;
+        }
+        .tts-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .tts-button:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        .timeline-card {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-6xl font-black text-gray-800">Plan de Carrera: 21K GDL</h1>
+            <p class="text-xl md:text-2xl text-[#FF4E50] font-bold">Objetivo: Sub 1 Hora 30 Minutos</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="kpi-box">
+                <div class="kpi-title">TIEMPO META</div>
+                <div class="kpi-value">&lt; 1:30:00</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">RITMO PROMEDIO</div>
+                <div class="kpi-value">4:15 /km</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">TIEMPO FINAL ESTIMADO</div>
+                <div class="kpi-value">1:29:39</div>
+            </div>
+        </div>
+
+        <section class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Análisis del Recorrido: Altimetría</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+                El recorrido de Guadalajara no es plano. Presenta dos subidas importantes que requieren una estrategia de ritmo inteligente. La clave del éxito es conservar energía en las subidas y aprovechar las bajadas para recuperar tiempo.
+            </p>
+            <div class="chart-container">
+                <canvas id="elevationChart"></canvas>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Estrategia de Ritmo por Segmentos (¡con Audio!)</h2>
+            <div class="relative wrap overflow-hidden p-2 md:p-10 h-full">
+                <div class="border-2-2 absolute border-opacity-20 border-gray-700 h-full border" style="left: 50%"></div>
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto font-semibold text-lg text-white">1</h1></div>
+                    <div class="order-1 bg-[#E1F5C4] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 1, Kilómetros 0 a 2: El Calentamiento. Ritmo: 4:12 a 4:15 por kilómetro. Empieza con calma. Es una bajada ligera, no gastes energía de más. Mantén un esfuerzo controlado.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 0-2: El Calentamiento</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:12-4:15/km.</strong> Empieza con calma. Es una bajada ligera, no gastes energía de más.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto text-white font-semibold text-lg">2</h1></div>
+                    <div class="order-1 bg-[#F9D423] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 2, Kilómetros 2 a 4: La Gran Subida. Ritmo: 4:30 a 4:40 por kilómetro. Aquí se gana o pierde la carrera. Concéntrate en el esfuerzo, no en el ritmo. Acorta la zancada y no te agotes.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 2-4: La Gran Subida</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:30-4:40/km.</strong> Aquí se gana o pierde la carrera. Concéntrate en el esfuerzo, no en el ritmo.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto font-semibold text-lg text-white">3</h1></div>
+                    <div class="order-1 bg-[#E1F5C4] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 3, Kilómetros 4 a 8: La Bajada Rápida. Ritmo: 4:00 a 4:10 por kilómetro. La sección más rápida. Deja que la gravedad te ayude. Alarga la zancada y recupera el tiempo perdido sin forzar.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 4-8: La Bajada Rápida</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:00-4:10/km.</strong> La sección más rápida. Deja que la gravedad te ayude y recupera tiempo.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto text-white font-semibold text-lg">4</h1></div>
+                    <div class="order-1 bg-[#F9D423] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 4, Kilómetros 8 a 10: El Tramo Plano. Ritmo: 4:15 por kilómetro. Encuentra tu ritmo crucero. Es un buen momento para tomar un gel y prepararte para la siguiente subida.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 8-10: El Tramo Plano</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:15/km.</strong> Encuentra tu ritmo crucero. Buen momento para tomar un gel.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto font-semibold text-lg text-white">5</h1></div>
+                    <div class="order-1 bg-[#F9D423] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 5, Kilómetros 10 a 14: La Subida Sostenida. Ritmo: 4:20 a 4:25 por kilómetro. Mentalmente dura. No es tan empinada, pero es larga. Mantén un esfuerzo constante y no pierdas la concentración.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 10-14: Subida Sostenida</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:20-4:25/km.</strong> Mentalmente dura. No es tan empinada, pero es larga. Mantén un esfuerzo constante.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto text-white font-semibold text-lg">6</h1></div>
+                    <div class="order-1 bg-[#E1F5C4] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 6, Kilómetros 14 a 17: La Última Bajada. Ritmo: 4:05 a 4:15 por kilómetro. Última oportunidad para usar la gravedad a tu favor. Relaja las piernas y prepárate para el cierre.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 14-17: La Última Bajada</h3>
+                         <p class="text-sm"><strong>Ritmo: 4:05-4:15/km.</strong> Última oportunidad para usar la gravedad. Relaja las piernas.</p>
+                         <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-gray-800 shadow-xl w-12 h-12 rounded-full"><h1 class="mx-auto font-semibold text-lg text-white">7</h1></div>
+                    <div class="order-1 bg-[#FF4E50] rounded-lg shadow-xl w-5/12 px-6 py-4 timeline-card" data-text="Segmento 7, Kilómetros 17 a 21.1: El Cierre Final. Ritmo: 4:10 a 4:15 por kilómetro. ¡A darlo todo! El terreno es plano. Mantén la forma, enfócate y vacía el tanque hasta la meta.">
+                        <h3 class="font-bold text-gray-800 text-xl">KM 17-21.1: El Cierre Final</h3>
+                        <p class="text-sm"><strong>Ritmo: 4:10-4:15/km.</strong> ¡A darlo todo! El terreno es plano. Vacía el tanque hasta la meta.</p>
+                        <button class="tts-button absolute top-2 right-2">🔊</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <section class="section-card">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Comparativa de Ritmos por Segmento</h2>
+                 <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Esta gráfica muestra visualmente cómo debes variar tu ritmo a lo largo de la carrera.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="paceChart"></canvas>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Tiempos de Paso (Splits)</h2>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Usa estos tiempos como referencia en tu reloj para asegurarte de que vas en camino a cumplir tu objetivo.</p>
+                <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr><th class="py-4 px-6 bg-gray-800 font-bold uppercase text-sm text-white border-b border-grey-light">Distancia</th><th class="py-4 px-6 bg-gray-800 font-bold uppercase text-sm text-white border-b border-grey-light">Tiempo Acumulado</th></tr></thead><tbody><tr class="hover:bg-gray-100"><td class="py-4 px-6 border-b border-gray-200">5 KM</td><td class="py-4 px-6 border-b border-gray-200 font-bold text-lg">21:45</td></tr><tr class="hover:bg-gray-100"><td class="py-4 px-6 border-b border-gray-200">10 KM</td><td class="py-4 px-6 border-b border-gray-200 font-bold text-lg">42:30</td></tr><tr class="hover:bg-gray-100"><td class="py-4 px-6 border-b border-gray-200">15 KM</td><td class="py-4 px-6 border-b border-gray-200 font-bold text-lg">1:04:08</td></tr><tr class="hover:bg-gray-100"><td class="py-4 px-6 border-b border-gray-200">20 KM</td><td class="py-4 px-6 border-b border-gray-200 font-bold text-lg">1:25:04</td></tr><tr class="hover:bg-gray-100"><td class="py-4 px-6 border-b border-gray-200 font-extrabold">21.1 KM (META)</td><td class="py-4 px-6 border-b border-gray-200 font-extrabold text-lg text-[#FF4E50]">1:29:39</td></tr></tbody></table></div>
+            </section>
+        </div>
+
+        <section class="section-card mt-8 text-center">
+             <h2 class="text-2xl font-bold text-gray-800 mb-2">Plan de Nutrición Pre-Carrera</h2>
+            <p class="text-center text-gray-600 mb-4 max-w-3xl mx-auto">La energía es fundamental. Genera un plan de comidas y de hidratación para las horas clave antes de la carrera.</p>
+            <button id="nutrition-button" class="gemini-button">✨ Generar Mi Plan de Comidas ✨</button>
+            <div id="nutrition-output" class="gemini-output text-left" style="display: none;"></div>
+        </section>
+
+        <section class="section-card mt-8 text-center">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Tu Mantra Personal para el Día de la Carrera</h2>
+            <p class="text-center text-gray-600 mb-4 max-w-3xl mx-auto">Genera una afirmación poderosa para llevar contigo a la línea de salida. La mentalidad lo es todo.</p>
+            <button id="mantra-button" class="gemini-button">✨ Crear mi Mantra ✨</button>
+            <div id="mantra-output" class="gemini-output text-left" style="display: none;"></div>
+        </section>
+
+        <section class="section-card mt-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Factores Clave para el Éxito</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-6xl text-[#FC913A]">⚡️</div>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Nutrición en Carrera</h3>
+                    <p class="text-gray-600">Toma tu primer gel alrededor del <strong class="text-gray-800">kilómetro 8</strong>. El segundo, cerca del <strong class="text-gray-800">kilómetro 16</strong>.</p>
+                </div>
+                <div>
+                    <div class="text-6xl text-[#FF4E50]">💧</div>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Hidratación en Carrera</h3>
+                    <p class="text-gray-600">Bebe en <strong class="text-gray-800">todos los puestos de abastecimiento</strong>. No esperes a tener sed.</p>
+                </div>
+                 <div class="text-center">
+                    <div class="text-6xl text-[#F9D423]">🧠</div>
+                    <h3 class="text-xl font-bold mt-4 mb-2">Juego Mental</h3>
+                    <p class="text-gray-600 mb-4">Genera un consejo o técnica de visualización para los momentos difíciles.</p>
+                    <button id="tip-button" class="gemini-button">✨ Dame un consejo mental ✨</button>
+                    <div id="tip-output" class="gemini-output text-left" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) { return label.join(' '); }
+            return label;
+        };
+
+        const elevationCtx = document.getElementById('elevationChart').getContext('2d');
+        const elevationChart = new Chart(elevationCtx, {
+            type: 'line',
+            data: {
+                labels: ['0km', '2km', '4km', '8km', '10km', '14km', '17km', '21km'],
+                datasets: [{
+                    label: 'Elevación (msnm)',
+                    data: [1565, 1560, 1610, 1555, 1555, 1590, 1570, 1575],
+                    backgroundColor: 'rgba(252, 145, 58, 0.2)',
+                    borderColor: '#FC913A',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { y: { beginAtZero: false, title: { display: true, text: 'Altitud (metros)'}}, x: { title: { display: true, text: 'Distancia'}}},
+                plugins: { legend: { display: false }, tooltip: { callbacks: { title: tooltipTitleCallback }}}
+            }
+        });
+
+        const paceCtx = document.getElementById('paceChart').getContext('2d');
+        const paceChart = new Chart(paceCtx, {
+            type: 'bar',
+            data: {
+                labels: [['KM 0-2', 'Calentamiento'], ['KM 2-4', 'Gran Subida'], ['KM 4-8', 'Bajada Rápida'], ['KM 8-10', 'Tramo Plano'], ['KM 10-14', 'Subida Sostenida'], ['KM 14-17', 'Última Bajada'], ['KM 17-21', 'Cierre Final']],
+                datasets: [{
+                    label: 'Ritmo Objetivo (segundos por km)',
+                    data: [253.5, 275, 245, 255, 262.5, 250, 252.5],
+                    backgroundColor: ['#E1F5C4', '#F9D423', '#E1F5C4', '#F9D423', '#F9D423', '#E1F5C4', '#FF4E50'],
+                    borderColor: '#4A5568',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                scales: { x: { beginAtZero: true, title: { display: true, text: 'Segundos por Kilómetro' }}},
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: tooltipTitleCallback, label: function(context) {
+                        let seconds = context.raw; let minutes = Math.floor(seconds / 60); let remainingSeconds = Math.round(seconds % 60);
+                        if (remainingSeconds < 10) { remainingSeconds = '0' + remainingSeconds; }
+                        return `Ritmo: ${minutes}:${remainingSeconds} /km`;
+                    }}}
+                }
+            }
+        });
+
+        const mantraButton = document.getElementById('mantra-button');
+        const mantraOutput = document.getElementById('mantra-output');
+        const tipButton = document.getElementById('tip-button');
+        const tipOutput = document.getElementById('tip-output');
+        const nutritionButton = document.getElementById('nutrition-button');
+        const nutritionOutput = document.getElementById('nutrition-output');
+
+        async function callGemini(prompt, button, outputElement) {
+            outputElement.style.display = 'block';
+            outputElement.textContent = 'Generando...';
+            button.disabled = true;
+
+            // Mock responses based on the button's ID
+            let mockText = '';
+            if (button.id === 'mantra-button') {
+                mockText = '<strong>"Soy fuerza, soy ritmo, soy GDL sub-90. ¡Cada zancada me acerca a la meta!"</strong>';
+            } else if (button.id === 'tip-button') {
+                mockText = "Cuando llegues a la subida del kilómetro 2, no te enfoques en el dolor, enfócate en tu poder. Visualiza que eres un tren de alta velocidad, potente y eficiente. Con cada paso, repite mentalmente: 'corto y rápido, corto y rápido'. Acorta tu zancada, aumenta tu cadencia y mantén los brazos en un ángulo de 90 grados, moviéndolos hacia adelante y hacia atrás. Siente cómo tus pies apenas tocan el suelo. No estás luchando contra la colina, estás bailando sobre ella.";
+            } else if (button.id === 'nutrition-button') {
+                mockText = '<strong>Cena (Noche Anterior):</strong><br>- <strong>Opción 1:</strong> Pechuga de pollo a la plancha (150g) con una porción grande de arroz blanco y verduras al vapor (calabacitas, zanahoria).<br>- <strong>Opción 2:</strong> Pasta con salsa de tomate simple (sin crema ni quesos grasos) y trozos de pavo.<br><br><strong>Desayuno (Día de la Carrera - 3 horas antes):</strong><br>- <strong>Opción 1:</strong> Avena cocida con agua, miel y medio plátano en rodajas.<br>- <strong>Opción 2:</strong> Dos rebanadas de pan blanco tostado con mermelada.<br><br><strong>Hidratación:</strong> Bebe de 500 a 700 ml de agua o electrolitos desde que te levantes hasta 1 hora antes de la carrera.';
+            }
+
+            setTimeout(() => {
+                outputElement.innerHTML = mockText;
+                button.disabled = false;
+            }, 1000); // Simulate a 1-second delay
+        }
+
+        async function playTTS(text, button) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                // Find any button that is in the "speaking" state and reset it
+                document.querySelectorAll('.tts-button').forEach(b => {
+                    if (b.textContent !== '🔊') {
+                        b.textContent = '🔊';
+                        b.disabled = false;
+                    }
+                });
+                if (button.textContent === '...') {
+                    return; // If the clicked button was the one speaking, just stop.
+                }
+            }
+
+            button.textContent = '...';
+            button.disabled = true;
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+
+            utterance.onend = () => {
+                button.textContent = '🔊';
+                button.disabled = false;
+            };
+
+            utterance.onerror = (event) => {
+                console.error('SpeechSynthesisUtterance.onerror', event);
+                button.textContent = '🔊';
+                button.disabled = false;
+            };
+
+            // A short delay can sometimes help ensure voices are loaded
+            setTimeout(() => {
+                speechSynthesis.speak(utterance);
+            }, 100);
+        }
+
+        document.querySelectorAll('.tts-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const textToRead = button.closest('.timeline-card').dataset.text;
+                playTTS(textToRead, button);
+            });
+        });
+
+        mantraButton.addEventListener('click', () => {
+            const prompt = "Actúa como un coach de running de élite. Genera un mantra o afirmación corta, poderosa y en primera persona para un corredor que está a punto de correr el Medio Maratón de Guadalajara con el objetivo de bajar de 1 hora y 30 minutos. La afirmación debe inspirar confianza, fuerza en las subidas y un cierre veloz. Debe ser concisa y fácil de recordar. Preséntala en negritas y con comillas.";
+            callGemini(prompt, mantraButton, mantraOutput);
+        });
+
+        tipButton.addEventListener('click', () => {
+            const prompt = "Actúa como un psicólogo deportivo especializado en corredores de fondo. Proporciona una técnica de visualización o un consejo de fortaleza mental práctico y accionable para un corredor que se enfrentará a las subidas del Medio Maratón de Guadalajara (específicamente una subida dura del km 2 al 4). El consejo debe ser específico para manejar el esfuerzo en una subida y mantener una mentalidad positiva. Presenta el consejo en un párrafo.";
+            callGemini(prompt, tipButton, tipOutput);
+        });
+
+        nutritionButton.addEventListener('click', () => {
+            const prompt = "Actúa como un nutricionista deportivo. Para un corredor que busca hacer menos de 1:30 en un medio maratón, genera un plan de comidas e hidratación para la cena de la noche anterior y el desayuno del día de la carrera. Enfócate en carbohidratos de fácil digestión y minimiza la fibra y la grasa. Ofrece 2-3 opciones para cada comida, usando alimentos comunes en México. Usa formato de lista y negritas.";
+            callGemini(prompt, nutritionButton, nutritionOutput);
+        });
+
+    </script>
+</body>
+</html>
